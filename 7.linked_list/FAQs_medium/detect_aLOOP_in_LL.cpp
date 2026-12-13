@@ -16,7 +16,7 @@ bool hasCycle(ListNode *head) {
     ListNode* slow =head;
     ListNode* fast = head;
 
-    while(fast != nullptr && slow != nullptr)
+    while(fast != nullptr && fast->next != nullptr)
     {
         // while moving the net reduction in distance between fast and slow is 1;
         // this is only in loop ;
