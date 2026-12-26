@@ -46,4 +46,38 @@ string removeKdigits(string num, int k) {
 }
 // TC = O(3n)+O(k);  SC = O(n)+O(n)
 
-///////////// this is time limit exceeded error
+///////////// space complexity optimisation;
+string removeKdigits(string & num, int k) {
+
+    string st;
+    for(char i: num)
+    {
+        while( !st.empty() && k>0 && i-'0' < st.back()-'0')  // we found a smaller element and we can still skip some more elements;
+        {
+            st.pop_back();
+            k--;  // hence we removed one element;
+        }
+        st.push_back(i);
+    }
+
+    // if the pop case never come and k is not 0;
+    while(k)
+    {
+        st.pop_back();
+        k--;
+    }
+    if(st.empty()) return "0";
+    
+
+    // removing leading 0's
+    int i = 0;
+    while(i< st.size() && st[i]=='0')
+    {
+        i++;
+    }
+
+    st = st.substr(i);
+
+    if(st.empty()) return "0";
+    return st;
+}
