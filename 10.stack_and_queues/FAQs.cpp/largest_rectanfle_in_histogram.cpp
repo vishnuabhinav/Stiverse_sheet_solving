@@ -19,7 +19,7 @@ int largestRectangleArea(vector<int>& heights) {
         {
             int area = heights[st.top()];  // height;
             st.pop();
-            area = st.empty()? area*(i+1) : area*(i-1-st.top());
+            area = st.empty()? area*(i) : area*(i-1-st.top());
             maxa = max(maxa , area);
         }
         st.push(i);
